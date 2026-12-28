@@ -1,0 +1,32 @@
+name: TV QA APK
+on:
+  push:
+    branches: [tv-poc-r3]
+    paths:
+      - 'tv-qa/**'
+      - '.github/workflows/tv-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and verify signed APK
+        run: bash tv-qa/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FilmKio-TV-QA
+          path: |
+            tv-qa/out/FilmKio-TV-QA.apk
+            tv-qa/out/FilmKio-TV-QA.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
