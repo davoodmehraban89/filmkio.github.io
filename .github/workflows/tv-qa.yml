@@ -21,6 +21,8 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools'
+      - name: Gateway integration tests
+        run: cd tv-qa/gateway && python3 -m unittest -v
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build and verify signed APK
